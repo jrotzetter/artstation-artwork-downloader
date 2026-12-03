@@ -30,6 +30,7 @@ While there exist other more sophisticated tools with support for many more imag
 - Download results will be displayed for each file
   - A downloaded file can be shown on disk in OS-specific default file explorer by selecting it in _Download Status_ and clicking the option in the context menu (opened through right-click)
 - Light mode/dark mode switch
+- Save location, image dimension and theme are remembered between sessions
 
 ## How to use:
 
