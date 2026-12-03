@@ -15,6 +15,7 @@ from . import __version__, ui
 from .artstation_api import extract_hashid, fetch_project, load_json
 from .custom_themes import dark_theme, light_theme
 from .downloader import DownloadWorker
+from .settings import load_settings, save_settings
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +86,7 @@ class ArtStationArtworkDownloader(tk.Tk):
 
         opts = ui.build_options_frame(self.main_frm, self.SAVE_PATH)
         self.img_quality = opts["img_quality"]
+        self.img_quality.bind("<<ComboboxSelected>>", lambda _e: self._save_settings())
         opts["select_path_btn"].config(command=self.select_path)
         opts["open_dir_btn"].config(command=self.open_download_dir)
 
@@ -123,6 +125,31 @@ class ArtStationArtworkDownloader(tk.Tk):
         self.add_artwork_btn = src["add_btn"]
         self.remove_artwork_btn = src["remove_btn"]
 
+        self._apply_settings(load_settings())
+
+    # === Settings ============================================================
+
+    def _apply_settings(self, settings: dict):
+        save_path = settings.get("save_path")
+        if isinstance(save_path, str) and os.path.isdir(save_path):
+            self.SAVE_PATH.set(save_path)
+
+        img_dim = settings.get("image_dimension")
+        if img_dim in self.img_quality["values"]:
+            self.img_quality.set(img_dim)
+
+        if settings.get("theme") == "dark" and self.current_theme != "dark":
+            self._change_theme(persist=False)
+
+    def _save_settings(self):
+        save_settings(
+            {
+                "save_path": self.SAVE_PATH.get(),
+                "image_dimension": self.img_quality.get(),
+                "theme": self.current_theme,
+            }
+        )
+
     # === Lifecycle ===========================================================
 
     def _on_close(self):
@@ -144,7 +171,7 @@ class ArtStationArtworkDownloader(tk.Tk):
 
     # === Theme ===============================================================
 
-    def _change_theme(self):
+    def _change_theme(self, persist: bool = True):
         if self.current_theme == "light":
             self.style.theme_use("dark")
             self.configure(bg="#2d2d2d")
@@ -163,11 +190,20 @@ class ArtStationArtworkDownloader(tk.Tk):
             new_label = "Switch to Dark Mode "
 
         self.menubar.entryconfigure(self._theme_menu_index, label=new_label)
+        if persist:
+            self._save_settings()
 
     # === File / clipboard / fetch ops ========================================
 
     def select_path(self):
-        self.SAVE_PATH.set(filedialog.askdirectory())
+        current = self.SAVE_PATH.get()
+        path = filedialog.askdirectory(
+            initialdir=current if current and os.path.isdir(current) else None
+        )
+        if not path:
+            return
+        self.SAVE_PATH.set(path)
+        self._save_settings()
 
     def open_download_dir(self):
         download_path = self.SAVE_PATH.get()
