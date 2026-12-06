@@ -1,7 +1,7 @@
 [project]
 name = "artstation-artwork-downloader"
-version = "0.1.0"
-description = "Add your description here"
+version = "2.6.0"
+description = "Tkinter GUI for downloading ArtStation artwork projects at selectable image dimensions"
 readme = "README.md"
 authors = [
     { name = "jrotzetter", email = "131970223+jrotzetter@users.noreply.github.com" }
