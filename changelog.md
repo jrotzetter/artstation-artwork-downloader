@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
-- Save location, selected image dimension and light/dark theme are now remembered between sessions. Settings are stored in `settings.json` in the OS-specific user config directory (`%APPDATA%` on Windows, `~/Library/Application Support` on macOS, `$XDG_CONFIG_HOME` or `~/.config` on Linux). A saved location that no longer exists is ignored.
+- Save location, selected image dimension and light/dark theme are now remembered between sessions. Settings are stored in `settings.json` in the app directory.
 
 ### Fixed
 - Cancelling the "Select save location" dialog cleared the previously selected save location. It is now kept, and the dialog opens in the current save location.

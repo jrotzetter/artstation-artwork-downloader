@@ -12,13 +12,13 @@ def test_save_and_load():
 
 
 def test_corrupt_file_returns_empty(isolated_settings):
-    isolated_settings.parent.mkdir(parents=True)
+    isolated_settings.parent.mkdir(parents=True, exist_ok=True)
     isolated_settings.write_text("{not valid json", encoding="utf-8")
     assert settings.load_settings() == {}
 
 
 def test_restores_settings_on_start(isolated_settings, tmp_path):
-    isolated_settings.parent.mkdir(parents=True)
+    isolated_settings.parent.mkdir(parents=True, exist_ok=True)
     isolated_settings.write_text(
         json.dumps(
             {"save_path": str(tmp_path), "image_dimension": "4k", "theme": "dark"}
@@ -37,7 +37,7 @@ def test_restores_settings_on_start(isolated_settings, tmp_path):
 
 
 def test_ignores_deleted_save_path(isolated_settings, tmp_path):
-    isolated_settings.parent.mkdir(parents=True)
+    isolated_settings.parent.mkdir(parents=True, exist_ok=True)
     isolated_settings.write_text(
         json.dumps({"save_path": str(tmp_path / "deleted")}), encoding="utf-8"
     )
