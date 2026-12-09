@@ -352,6 +352,7 @@ class DownloadWorker:
                     num_formatted = f"{counter:0{digits}d}"
                     if counter_match:
                         filename = re.sub(r"\$\#{(\d+)}", num_formatted, filename)
+                        filename = filename.replace("$#", num_formatted)
                     else:
                         filename = filename.replace("$#", num_formatted)
                 elif len(images) > 1:

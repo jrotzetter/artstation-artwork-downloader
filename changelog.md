@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Cancelling the "Select save location" dialog cleared the previously selected save location. It is now kept, and the dialog opens in the current save location.
+- When the custom filename pattern contained both `$#` and `$#{N}`, only the `$#{N}` placeholder was substituted and the bare `$#` was left literally in the filename. Now both are replaced by the current counter.
 
 ## [2.5.0] - 2026-11-26
 ### Added
