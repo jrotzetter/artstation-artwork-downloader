@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.6.0] - 2026-12-15
 ### Added
 - Save location, selected image dimension, light/dark theme, and the "skip existing files" checkbox are now remembered between sessions. Settings are stored in `settings.json` in the app directory.
 
@@ -143,6 +143,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Alternatively, skip the download of all files that already exist
   - Download results will be displayed for each file
 
+[2.6.0]: https://github.com/jrotzetter/artstation-artwork-downloader/releases/tag/v2.6.0
 [2.5.0]: https://github.com/jrotzetter/artstation-artwork-downloader/releases/tag/v2.5.0
 [2.4.4]: https://github.com/jrotzetter/artstation-artwork-downloader/releases/tag/v2.4.4
 [2.4.3]: https://github.com/jrotzetter/artstation-artwork-downloader/releases/tag/v2.4.3
