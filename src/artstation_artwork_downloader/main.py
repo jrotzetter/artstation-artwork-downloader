@@ -48,7 +48,6 @@ class ArtStationArtworkDownloader(tk.Tk):
         self.CUSTOM_NAME = tk.BooleanVar()
         self.PROGRESS = tk.StringVar()
         self.SKIP_EXISTING = tk.BooleanVar(value=True)
-        self.SKIP_EXISTING.trace_add("write", lambda *args: self._save_settings())
         self.OVERWRITE = tk.BooleanVar()
 
         # --- Menubar ---
@@ -87,7 +86,6 @@ class ArtStationArtworkDownloader(tk.Tk):
 
         opts = ui.build_options_frame(self.main_frm, self.SAVE_PATH)
         self.img_quality = opts["img_quality"]
-        self.img_quality.bind("<<ComboboxSelected>>", lambda _e: self._save_settings())
         opts["select_path_btn"].config(command=self.select_path)
         opts["open_dir_btn"].config(command=self.open_download_dir)
 
@@ -126,7 +124,8 @@ class ArtStationArtworkDownloader(tk.Tk):
         self.add_artwork_btn = src["add_btn"]
         self.remove_artwork_btn = src["remove_btn"]
 
-        self._apply_settings(load_settings())
+        self._settings = load_settings()
+        self._apply_settings(self._settings)
 
     # === Settings ============================================================
 
@@ -140,26 +139,27 @@ class ArtStationArtworkDownloader(tk.Tk):
             self.img_quality.set(img_dim)
 
         if settings.get("theme") == "dark" and self.current_theme != "dark":
-            self._change_theme(persist=False)
+            self._change_theme()
 
         skip_existing = settings.get("skip_existing")
         if isinstance(skip_existing, bool):
             self.SKIP_EXISTING.set(skip_existing)
 
-    def _save_settings(self):
-        save_settings(
-            {
-                "save_path": self.SAVE_PATH.get(),
-                "image_dimension": self.img_quality.get(),
-                "theme": self.current_theme,
-                "skip_existing": self.SKIP_EXISTING.get(),
-            }
-        )
-
     # === Lifecycle ===========================================================
 
     def _on_close(self):
         logger.debug("App closed")
+        current_settings = {
+            "save_path": self.SAVE_PATH.get(),
+            "image_dimension": self.img_quality.get(),
+            "theme": self.current_theme,
+            "skip_existing": self.SKIP_EXISTING.get(),
+        }
+        # Only write if tracked settings actually changed during use, or the first time the user ever closes the app
+        if not self._settings or any(
+            current_settings.get(k) != v for k, v in self._settings.items()
+        ):
+            save_settings(current_settings)
         self._cancel_event.set()  # Signal worker to stop
         if hasattr(self, "_download_thread") and self._download_thread.is_alive():
             self._log_append("\u25a0 Closing - finishing current file...")
@@ -177,7 +177,7 @@ class ArtStationArtworkDownloader(tk.Tk):
 
     # === Theme ===============================================================
 
-    def _change_theme(self, persist: bool = True):
+    def _change_theme(self):
         if self.current_theme == "light":
             self.style.theme_use("dark")
             self.configure(bg="#2d2d2d")
@@ -196,8 +196,6 @@ class ArtStationArtworkDownloader(tk.Tk):
             new_label = "Switch to Dark Mode "
 
         self.menubar.entryconfigure(self._theme_menu_index, label=new_label)
-        if persist:
-            self._save_settings()
 
     # === File / clipboard / fetch ops ========================================
 
@@ -209,7 +207,6 @@ class ArtStationArtworkDownloader(tk.Tk):
         if not path:
             return
         self.SAVE_PATH.set(path)
-        self._save_settings()
 
     def open_download_dir(self):
         download_path = self.SAVE_PATH.get()
