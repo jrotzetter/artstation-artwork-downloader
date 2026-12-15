@@ -85,6 +85,11 @@ For contributors or if you need the latest **development** version:
 4. Run `uv sync`. This command automatically creates the virtual environment (.venv) if it does not exist and installs all dependencies specified in the pyproject.toml and locked in the uv.lock file.
 5. Execute the main script: either `uv run artstation-downloader` or `python -m artstation_artwork_downloader.main`
 
+## Removal
+There is no uninstaller. To completely remove the app, simply delete the
+folder you extracted it to. Settings and the log file are stored in that
+same folder.
+
 ## Disclaimer
 This program is intended for personal, non-profit use only and is not optimized for large-scale, high-volume scraping of files. Please source your data for training AI models ethically. Publicly available datasets for experimentation with machine learning and deep learning can be found on [Kaggle](https://www.kaggle.com/datasets).
 
