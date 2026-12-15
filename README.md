@@ -63,11 +63,11 @@ Unpack the zip file and double-click `artstation-downloader.exe`.
 > - Some **antivirus** software may flag the executable as a false positive. ⁠ If this happens, add an exclusion for the executable in your antivirus settings.
 
 #### Linux (x86_64)
-Unpack the zip file, change permissions on the executable, and run it:
+Unpack the archive, change permissions on the executable, and run it:
 
 ```bash
 # Replace x.x.x with the downloaded version from the Releases page
-unzip artstation-downloader-x.x.x-linux-x86_64.zip
+tar -xf artstation-downloader-x.x.x-linux-x86_64.tar.xz
 chmod +x artstation-downloader/artstation-downloader
 ./artstation-downloader/artstation-downloader
 ```
