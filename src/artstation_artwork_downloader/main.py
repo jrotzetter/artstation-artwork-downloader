@@ -48,6 +48,7 @@ class ArtStationArtworkDownloader(tk.Tk):
         self.CUSTOM_NAME = tk.BooleanVar()
         self.PROGRESS = tk.StringVar()
         self.SKIP_EXISTING = tk.BooleanVar(value=True)
+        self.SKIP_EXISTING.trace_add("write", lambda *args: self._save_settings())
         self.OVERWRITE = tk.BooleanVar()
 
         # --- Menubar ---
@@ -141,12 +142,17 @@ class ArtStationArtworkDownloader(tk.Tk):
         if settings.get("theme") == "dark" and self.current_theme != "dark":
             self._change_theme(persist=False)
 
+        skip_existing = settings.get("skip_existing")
+        if isinstance(skip_existing, bool):
+            self.SKIP_EXISTING.set(skip_existing)
+
     def _save_settings(self):
         save_settings(
             {
                 "save_path": self.SAVE_PATH.get(),
                 "image_dimension": self.img_quality.get(),
                 "theme": self.current_theme,
+                "skip_existing": self.SKIP_EXISTING.get(),
             }
         )
 
